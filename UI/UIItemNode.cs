@@ -458,7 +458,8 @@ namespace DSPCalculator.UI
                     // 切换增产按钮
                     incToggleObj = GameObject.Instantiate(UICalcWindow.incTogglePrefabObj, obj.transform);
                     incToggleObj.name = "inc-setting";
-                    incToggleObj.transform.localPosition = new Vector3(175, 19, 0);
+                    //incToggleObj.transform.localPosition = new Vector3(175, 19, 0);
+                    incToggleObj.GetComponent<RectTransform>().anchoredPosition3D = new Vector3(620, -21, 0);
                     incToggleObj.transform.Find("inc-switch").GetComponent<Button>().onClick.AddListener(() => { OnIncToggleClick(); });
                     incText = incToggleObj.transform.Find("inc-effect-type-text").GetComponent<Text>();
                     GameObject incToggleThumb = incToggleObj.transform.Find("inc-switch/switch-thumb").gameObject;
