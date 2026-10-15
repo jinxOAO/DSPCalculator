@@ -129,10 +129,6 @@ namespace DSPCalculator.Logic.LP
                 if (IsRawOre(itemId) && !isProlifMerged)
                     continue;
 
-                // 跳过已完成标记
-                if (pref.finishedRecipes.ContainsKey(itemId))
-                    continue;
-
                 if (!CalcDB.itemDict.ContainsKey(itemId))
                     continue;
 
@@ -195,8 +191,6 @@ namespace DSPCalculator.Logic.LP
             foreach (int itemId in visitedItems)
             {
                 if (IsRawOre(itemId))
-                    continue;
-                if (pref.finishedRecipes.ContainsKey(itemId))
                     continue;
                 if (!itemConstraintIdx.ContainsKey(itemId))
                 {
