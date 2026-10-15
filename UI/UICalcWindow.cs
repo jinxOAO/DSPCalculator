@@ -2081,10 +2081,14 @@ namespace DSPCalculator.UI
                 while (stack.Count > 0)
                 {
                     ItemNode oriNode = stack[stack.Count - 1];
+                    stack.RemoveAt(stack.Count - 1);
                     ItemNode curNode = solution.itemNodes[oriNode.itemId];
-                    if (!visitedNodes.ContainsKey(curNode.itemId) && curNode.needSpeed > 0.001f)
+                    // 每个物品至多展开一次（出栈即登记）：即使上游回填的引用图含环也不会无限增长
+                    if (visitedNodes.ContainsKey(curNode.itemId))
+                        continue;
+                    visitedNodes.Add(curNode.itemId, curNode);
+                    if (curNode.needSpeed > 0.001f)
                     {
-                        visitedNodes.Add(curNode.itemId, curNode);
                         if (!curNode.IsOre(solution.userPreference) || curNode.speedFromOre <= 0.001f)
                         {
                             // 将不认为是原矿的节点输出
@@ -2101,8 +2105,6 @@ namespace DSPCalculator.UI
                             nodeOrder++;
                         }
                     }
-                    stack.RemoveAt(stack.Count - 1);
-
 
                     for (int i = curNode.children.Count - 1; i >= 0; i--)
                     {
@@ -2135,10 +2137,14 @@ namespace DSPCalculator.UI
                     while (stack.Count > 0)
                     {
                         ItemNode oriNode = stack[stack.Count - 1];
+                        stack.RemoveAt(stack.Count - 1);
                         ItemNode curNode = solution.itemNodes[oriNode.itemId];
-                        if (!visitedNodes.ContainsKey(curNode.itemId) && curNode.needSpeed > 0.001f)
+                        // 同主树遍历：出栈即登记，每物品至多展开一次，防环无限增长兜底
+                        if (visitedNodes.ContainsKey(curNode.itemId))
+                            continue;
+                        visitedNodes.Add(curNode.itemId, curNode);
+                        if (curNode.needSpeed > 0.001f)
                         {
-                            visitedNodes.Add(curNode.itemId, curNode);
                             if (!curNode.IsOre(solution.userPreference))
                             {
                                 // 将不认为是原矿的节点输出
@@ -2155,7 +2161,6 @@ namespace DSPCalculator.UI
                                 nodeOrder++;
                             }
                         }
-                        stack.RemoveAt(stack.Count - 1);
 
                         for (int c = curNode.children.Count - 1; c >= 0; c--)
                         {

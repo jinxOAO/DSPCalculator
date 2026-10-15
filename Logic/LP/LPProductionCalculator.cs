@@ -755,6 +755,11 @@ namespace DSPCalculator.Logic.LP
                 }
             }
 
+            // 4b. 展示树断环：LP 对带环产线数值上可解，但回填出的 children 引用图含环，
+            // 会让 UI 树遍历无限展开（List.Add 无限扩容 → OutOfMemoryException）。
+            // 在"不丢可达性"的前提下断环；数量账本已在步骤 1/2b 记完，断引用边不改任何数字。
+            BreakDependencyCyclesForDisplay();
+
             // 5. 对目标节点，如果 satisfiedSpeed < needSpeed 则差额为原矿供给
             foreach (var node in solutionTree.root)
             {
@@ -781,6 +786,115 @@ namespace DSPCalculator.Logic.LP
             }
 
             // 7. 增产剂用量将在 SolutionTree.SolveLinear() 中通过 CalcProliferator() 统一计算
+        }
+
+        /// <summary>
+        /// 在主配方依赖图（children 链接）中做"不丢可达性"的断环：
+        /// 以 UI 实际遍历入口（目标 root + 增产剂各级子树入口）为起点在原始图上 BFS，
+        /// 发现边全部保留——保证每个原本可达（会显示）的物品节点仍可达；
+        /// 其余边不构成环则保留（尽量维持多父关系与展示顺序），成环的回边剪除。
+        /// 只动引用结构，不触碰 needSpeed/satisfiedSpeed 等数值；无环时原样返回不重建。
+        /// </summary>
+        private void BreakDependencyCyclesForDisplay()
+        {
+            List<ItemNode> entries = new List<ItemNode>(solutionTree.root);
+            if (pref.solveProliferators)
+            {
+                foreach (int pid in CalcDB.proliferatorItemIds)
+                {
+                    if (solutionTree.itemNodes.ContainsKey(pid) && solutionTree.itemNodes[pid].needSpeed > 0)
+                        entries.Add(solutionTree.itemNodes[pid]);
+                }
+            }
+            List<ItemNode> allNodes = new List<ItemNode>(solutionTree.itemNodes.Values);
+
+            // 1) 原始图上 BFS，发现边构成断环森林骨架（可达性保证）
+            Dictionary<ItemNode, List<ItemNode>> keep = new Dictionary<ItemNode, List<ItemNode>>();
+            HashSet<ItemNode> seen = new HashSet<ItemNode>();
+            Queue<ItemNode> queue = new Queue<ItemNode>();
+            foreach (ItemNode e in entries)
+            {
+                if (seen.Add(e)) queue.Enqueue(e);
+            }
+            while (queue.Count > 0)
+            {
+                ItemNode u = queue.Dequeue();
+                foreach (ItemNode v in u.children)
+                {
+                    if (seen.Add(v))
+                    {
+                        if (!keep.TryGetValue(u, out List<ItemNode> kept))
+                            kept = keep[u] = new List<ItemNode>();
+                        kept.Add(v);
+                        queue.Enqueue(v);
+                    }
+                }
+            }
+
+            // 2) 补入不成环的其余边；成环的冗余回边跳过（断环点）
+            int cutCount = 0;
+            foreach (ItemNode u in allNodes)
+            {
+                foreach (ItemNode v in u.children)
+                {
+                    if (keep.TryGetValue(u, out List<ItemNode> kept) && kept.Contains(v))
+                        continue; // 发现边已保留
+                    if (!KeepGraphReaches(keep, v, u))
+                    {
+                        if (kept == null)
+                            kept = keep[u] = new List<ItemNode>();
+                        kept.Add(v);
+                    }
+                    else
+                    {
+                        cutCount++;
+                    }
+                }
+            }
+            if (cutCount == 0)
+                return; // 依赖图本无环，保持原引用结构不动
+
+            Utils.logger.LogInfo($"DSPCalculator LP: 检测到循环依赖产线，已在展示树上剪断 {cutCount} 条冗余供给边（计算结果不受影响）");
+
+            // 3) 回写 children/parents
+            foreach (ItemNode u in allNodes)
+            {
+                u.children.Clear();
+                if (keep.TryGetValue(u, out List<ItemNode> kept))
+                    u.children.AddRange(kept);
+                u.parents.Clear();
+            }
+            foreach (var kv in keep)
+            {
+                foreach (ItemNode v in kv.Value)
+                {
+                    if (!v.parents.Contains(kv.Key))
+                        v.parents.Add(kv.Key);
+                }
+            }
+        }
+
+        /// <summary>在保留边图上从 start 能否到达 target（供断环时的加边成环检查）</summary>
+        private static bool KeepGraphReaches(Dictionary<ItemNode, List<ItemNode>> keep, ItemNode start, ItemNode target)
+        {
+            if (start == target) return true;
+            HashSet<ItemNode> visited = new HashSet<ItemNode>();
+            Stack<ItemNode> stack = new Stack<ItemNode>();
+            stack.Push(start);
+            visited.Add(start);
+            while (stack.Count > 0)
+            {
+                ItemNode u = stack.Pop();
+                if (u == target) return true;
+                if (keep.TryGetValue(u, out List<ItemNode> children))
+                {
+                    foreach (ItemNode v in children)
+                    {
+                        if (visited.Add(v)) stack.Push(v);
+                    }
+                }
+            }
+            return false;
         }
 
         /// <summary>

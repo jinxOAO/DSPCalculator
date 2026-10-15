@@ -364,3 +364,6 @@ FodyWeavers.xsd
 
 # Qoder / _ref 参考代码目录
 _ref/
+
+# _dev 本地开发/分析文档目录（不纳入版本控制）
+_dev/
