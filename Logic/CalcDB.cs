@@ -181,7 +181,7 @@ namespace DSPCalculator.Logic
                 if (LDB.items.Select(energyNexusID) != null && LDB.items.Select(emptyBatteryID) != null)
                 {
                     RecipeProto chargeRecipe = new RecipeProto();
-                    chargeRecipe.name = "用能量枢纽为电池充电";
+                    chargeRecipe.name = "用能量枢纽为电池充电".Translate();
                     chargeRecipe.ID = -1;
                     chargeRecipe.Items = new int[] { emptyBatteryID };
                     chargeRecipe.ItemCounts = new int[] { 1 };
