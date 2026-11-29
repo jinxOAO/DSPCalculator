@@ -3351,7 +3351,7 @@ namespace DSPCalculator.UI
                 solution.userPreference.itemConfigs[item.ID].consideredAsOre = true;
                 solution.userPreference.itemConfigs[item.ID].forceNotOre = false;
                 nextFrameRecalc = true;
-                UIRealtimeTip.Popup("已设置为原矿".Translate(),false);
+                UIRealtimeTip.Popup("已设置原矿".Translate(),false);
                 VFAudio.Create("ui-click-0", null, Vector3.zero, true, 4, -1, -1L);
             }
         }
