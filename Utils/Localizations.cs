@@ -109,7 +109,7 @@ namespace DSPCalculator
 
 
             RegisterTranslation("右侧面板0", "Main Info", "主要信息", "Main Info");
-            RegisterTranslation("右侧面板1", "Blueprint Settings", "蓝图设置", "Blueprint Settings");
+            RegisterTranslation("右侧面板1", "Bp Settings", "蓝图设置", "Bp Settings");
 
 
             RegisterTranslation("生成蓝图0标题calc", "Generate Blueprint", "生成蓝图", "Generate Blueprint");
@@ -302,6 +302,7 @@ namespace DSPCalculator
             RegisterTranslationByLang(lcid,"有向图算法", "Grafo Direcionado");
             RegisterTranslationByLang(lcid,"线性规划算法描述", "Usa o algoritmo de Programação Linear em vez do algoritmo padrão de Grafo Direcionado. A Programação Linear resolve automaticamente problemas como loops de receitas, combinações de múltiplas receitas e equilíbrio de subprodutos.\nEste é um recurso experimental. Se o resultado estiver incorreto, volte para o algoritmo padrão.");
             RegisterTranslationByLang(lcid,"线性规划求解失败警告", "A resolução por Programação Linear falhou: nenhum plano de produção viável foi encontrado.\nEste resultado foi calculado temporariamente com o algoritmo de Grafo Direcionado.\n\nSugestões:\n1. Mude a chave de algoritmo abaixo do ícone do produto alvo para o algoritmo de Grafo Direcionado e recalcule;\n2. Ou limpe todas as receitas especificadas (regras de receita) e tente novamente.");
+            RegisterTranslationByLang(lcid,"线性规划求解失败浮动提示", "A resolução por Programação Linear falhou; este resultado foi calculado temporariamente com o algoritmo de Grafo Direcionado.");
 
             RegisterTranslationByLang(lcid,"混带需求", "Demandas de Esteira Mista");
             RegisterTranslationByLang(lcid,"条calc", "linhas");
@@ -500,6 +501,12 @@ namespace DSPCalculator
 
             RegisterTranslationByLang(lcid, "增产剂生产消耗比产出多警告", "Die Herstellung des Proliferators verbraucht mehr Proliferator, als sie erzeugt – das kann nicht berechnet werden. Bitte setze die Einstellungen zurück.");
             RegisterTranslationByLang(lcid, "求解出错警告", "Es wurde keine gültige Lösung gefunden!\nBitte setze alle Einstellungen zurück.");
+
+            RegisterTranslationByLang(lcid, "线性规划算法", "Lineare Programmierung");
+            RegisterTranslationByLang(lcid, "有向图算法", "Gerichteter Graph");
+            RegisterTranslationByLang(lcid, "线性规划算法描述", "Verwende anstelle des Standard-Graphalgorithmus den Algorithmus der linearen Programmierung. LP erkennt Rezeptzyklen, kombiniert mehrere Rezepte und gleicht Nebenprodukte automatisch aus.\nDies ist experimentell. Falls das Ergebnis nicht stimmt, wechsle zurück zum Standardalgorithmus.");
+            RegisterTranslationByLang(lcid, "线性规划求解失败警告", "Die lineare Programmierung konnte keinen lösbaren Produktionsplan finden.\nDieses Ergebnis wurde vorübergehend mit dem gerichteten Graphen berechnet.\n\nVorschläge:\n1. Stelle den Algorithmus-Schalter unter dem Symbol des Zielprodukts auf den gerichteten Graphen um und berechne erneut;\n2. Oder entferne alle festgelegten Rezeptregeln und versuche es erneut.");
+            RegisterTranslationByLang(lcid, "线性规划求解失败浮动提示", "Die lineare Programmierung ist fehlgeschlagen; dieses Ergebnis wurde vorübergehend mit dem gerichteten Graphen berechnet.");
 
             RegisterTranslationByLang(lcid, "混带需求", "Mischband-Bedarf");
             RegisterTranslationByLang(lcid, "条calc", "Bänder");

@@ -61,8 +61,8 @@ namespace DSPCalculator.UI
             // tab, styled like the two existing tabs
             GameObject tabObj = GameObject.Instantiate(tabPrototype, tabGroup);
             tabObj.name = "2";
-            tabObj.transform.localPosition = new Vector3(230, 23.8f, 0);
-            tabObj.GetComponent<RectTransform>().sizeDelta = new Vector2(110, 25);
+            tabObj.transform.localPosition = new Vector3(190, 23.8f, 0);
+            tabObj.GetComponent<RectTransform>().sizeDelta = new Vector2(90, 25);
             tabObj.transform.Find("Text").GetComponent<Localizer>().stringKey = "右侧面板2";
             tabObj.transform.Find("Text").GetComponent<Text>().text = "右侧面板2".Translate();
             tabObj.GetComponent<Button>().interactable = true; // the source button is disabled while the Dyson editor's layers are full

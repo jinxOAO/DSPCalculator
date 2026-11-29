@@ -762,7 +762,7 @@ namespace DSPCalculator.UI
             GameObject pSwitcher0 = GameObject.Instantiate(addNewLayerButton, pageSwitchBtnsGroupTrans);
             pSwitcher0.name = "0";
             pSwitcher0.transform.localPosition = new Vector3(10, 23.8f, 0);
-            pSwitcher0.GetComponent<RectTransform>().sizeDelta = new Vector2(110, 25);
+            pSwitcher0.GetComponent<RectTransform>().sizeDelta = new Vector2(90, 25);
             pSwitcher0.transform.Find("Text").GetComponent<Localizer>().stringKey = "右侧面板0";
             pSwitcher0.transform.Find("Text").GetComponent<Text>().text = "右侧面板0".Translate();
             pSwitcher0.GetComponent<Button>().interactable = true; // 原按钮在戴森球编辑器层数已满时会被禁用
@@ -776,8 +776,8 @@ namespace DSPCalculator.UI
 
             GameObject pSwitcher1 = GameObject.Instantiate(addNewLayerButton, pageSwitchBtnsGroupTrans);
             pSwitcher1.name = "1";
-            pSwitcher1.transform.localPosition = new Vector3(120, 23.8f, 0);
-            pSwitcher1.GetComponent<RectTransform>().sizeDelta = new Vector2(110, 25);
+            pSwitcher1.transform.localPosition = new Vector3(100, 23.8f, 0);
+            pSwitcher1.GetComponent<RectTransform>().sizeDelta = new Vector2(90, 25);
             pSwitcher1.transform.Find("Text").GetComponent<Localizer>().stringKey = "右侧面板1";
             pSwitcher1.transform.Find("Text").GetComponent<Text>().text = "右侧面板1".Translate();
             pSwitcher1.GetComponent<Button>().interactable = true;
