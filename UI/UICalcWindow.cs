@@ -1134,8 +1134,10 @@ namespace DSPCalculator.UI
 
                 // 增产切换按钮
                 incTogglePrefabObj = GameObject.Instantiate(GameObject.Find("UI Root/Overlay Canvas/In Game/Windows/Assembler Window/produce/inc-info"));
+                GameObject.DestroyImmediate(incTogglePrefabObj.transform.Find("inc-switch").GetComponent<Localizer>());
                 incTogglePrefabObj.transform.Find("inc-switch").GetComponent<Button>().interactable = true; // 不加这一行，会导致如果第一次开启计算器前，最后一个浏览的制造台窗口是锁定只能加速的配方，则后续的计算器饿的切换按钮都无法互动。
                 incTogglePrefabObj.transform.Find("inc-switch").GetComponent<Button>().onClick.RemoveAllListeners();
+                incTogglePrefabObj.transform.Find("inc-switch").GetComponent<RectTransform>().anchoredPosition3D = new Vector3(207, 0, 0);
                 GameObject.DestroyImmediate(incTogglePrefabObj.transform.Find("inc-label").gameObject);
                 GameObject.DestroyImmediate(incTogglePrefabObj.transform.Find("inc-effect-value-text").gameObject);
                 GameObject.DestroyImmediate(incTogglePrefabObj.transform.Find("inc-effect-value-text-2").gameObject);
@@ -3008,6 +3010,11 @@ namespace DSPCalculator.UI
             textRect.anchorMax = new Vector2(0, 0.5f);
             textRect.pivot = new Vector2(0, 0.5f);
             textRect.anchoredPosition3D = new Vector3(30, 0, 0);
+        }
+
+        public void SetProliferatorToggleLayout()
+        {
+
         }
 
         public void GenerateBlackboxBpAndPaste()
