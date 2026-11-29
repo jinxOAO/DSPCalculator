@@ -88,6 +88,7 @@ namespace DSPCalculator
             }
             Localizations.AddLocalizations();
             Localizations.AddPtBr();
+            Localizations.AddDeDE();
             Localizations.LoadCustomTranslation();
 
             if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(GB_GUID))
