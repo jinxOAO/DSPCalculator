@@ -121,6 +121,7 @@
     <Compile Include="Logic\UserPreference.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="UI\UICalcWindow.cs" />
+    <Compile Include="UI\UICalcWindowSaved.cs" />
     <Compile Include="UI\UIHotkeySettingPatcher.cs" />
     <Compile Include="UI\UIItemNode.cs" />
     <Compile Include="UI\UIItemNodeTarget.cs" />
@@ -130,6 +131,8 @@
     <Compile Include="UI\WindowsManager.cs" />
     <Compile Include="Utils\API.cs" />
     <Compile Include="Utils\Localizations.cs" />
+    <Compile Include="Utils\SavedCalcLocalizations.cs" />
+    <Compile Include="Utils\SavedCalcStore.cs" />
     <Compile Include="Utils\Utils.cs" />
   </ItemGroup>
   <ItemGroup>
