@@ -87,6 +87,7 @@ namespace DSPCalculator
                 Harmony.CreateAndPatchAll(typeof(TestPatchers));
             }
             Localizations.AddLocalizations();
+            SavedCalcLocalizations.AddTranslations();
             Localizations.AddPtBr();
             Localizations.AddDeDE();
             Localizations.LoadCustomTranslation();

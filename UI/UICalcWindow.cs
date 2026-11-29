@@ -18,7 +18,7 @@ using MathNet.Numerics;
 
 namespace DSPCalculator.UI
 {
-    public class UICalcWindow
+    public partial class UICalcWindow
     {
         // 固定参数
         public const float cellWidth = 890;
@@ -759,6 +759,7 @@ namespace DSPCalculator.UI
             pSwitcher0.GetComponent<RectTransform>().sizeDelta = new Vector2(110, 25);
             pSwitcher0.transform.Find("Text").GetComponent<Localizer>().stringKey = "右侧面板0";
             pSwitcher0.transform.Find("Text").GetComponent<Text>().text = "右侧面板0".Translate();
+            pSwitcher0.GetComponent<Button>().interactable = true; // 原按钮在戴森球编辑器层数已满时会被禁用
             pSwitcher0.GetComponent<Button>().onClick.RemoveAllListeners();
             pSwitcher0.GetComponent<Button>().onClick.AddListener(() => { OnSideInfoPageChange(0); });
             UIButton psuibtn0 = pSwitcher0.GetComponent<UIButton>();
@@ -773,6 +774,7 @@ namespace DSPCalculator.UI
             pSwitcher1.GetComponent<RectTransform>().sizeDelta = new Vector2(110, 25);
             pSwitcher1.transform.Find("Text").GetComponent<Localizer>().stringKey = "右侧面板1";
             pSwitcher1.transform.Find("Text").GetComponent<Text>().text = "右侧面板1".Translate();
+            pSwitcher1.GetComponent<Button>().interactable = true;
             pSwitcher1.GetComponent<Button>().onClick.RemoveAllListeners();
             pSwitcher1.GetComponent<Button>().onClick.AddListener(() => { OnSideInfoPageChange(1); });
             UIButton psuibtn1 = pSwitcher1.GetComponent<UIButton>();
@@ -795,6 +797,9 @@ namespace DSPCalculator.UI
             infoPanel_1.transform.localPosition = Vector3.zero;
             Transform infoPanel1Trans = infoPanel_1.transform;
             sideInfoPanelObjs.Add(infoPanel_1);
+
+            // 第三页：保存的计算（UICalcWindowSaved.cs）
+            InitSavedCalcUI(sidePanel, pageSwitchBtnsGroupTrans, addNewLayerButton);
 
             // sideInfoPanel0
             // 右侧最终文本信息
@@ -1761,7 +1766,8 @@ namespace DSPCalculator.UI
             bool ShiftDown = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
             bool CtrlDown = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
             bool AltDown = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
-            if (Input.GetKeyDown(DSPCalculatorPlugin.SwitchWindowSizeHotKey.Value) && UIHotkeySettingPatcher.CheckModifier(2, ShiftDown, CtrlDown, AltDown))
+            // 在输入框中打字时不响应折叠快捷键
+            if (!VFInput.inputing && Input.GetKeyDown(DSPCalculatorPlugin.SwitchWindowSizeHotKey.Value) && UIHotkeySettingPatcher.CheckModifier(2, ShiftDown, CtrlDown, AltDown))
             {
                 SwitchWindowSize();
             }
@@ -1851,6 +1857,8 @@ namespace DSPCalculator.UI
             windowObj.SetActive(true);
             titleText.text = "量化计算器".Translate();
             RefreshCheckBoxes();
+            if (sideInfoPanelIndex == 2)
+                RefreshSavedCalcPanel(true);
         }
 
         public void OnTargetProductIconClick()
@@ -3068,9 +3076,16 @@ namespace DSPCalculator.UI
         public void OnSideInfoPageChange(int page)
         {
             if (sideInfoPanelIndex == page)
+            {
+                // 再次点击“已保存”页签时重新读取文件夹（例如在资源管理器中改名后）
+                if (page == 2)
+                    RefreshSavedCalcPanel(true);
                 return;
+            }
             sideInfoPanelIndex = page;
             RefreshSideInfoPanels();
+            if (page == 2)
+                RefreshSavedCalcPanel(true);
         }
 
         public void OnMixbeltInfoCbClick()
