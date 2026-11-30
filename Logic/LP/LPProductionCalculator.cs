@@ -283,7 +283,7 @@ namespace DSPCalculator.Logic.LP
                 if (outputRates.ContainsKey(1501))
                 {
                     double N = recipe.productCounts[0];
-                    outputRates[1501] *= N / (N + 1);
+                    outputRates[1501] *= (N + 1) / N;
                 }
             }
 
