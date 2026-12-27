@@ -31,7 +31,7 @@ namespace DSPCalculator
     {
         public const string NAME = "DSPCalculator";
         public const string GUID = "com.GniMaerd.DSPCalculator";
-        public const string VERSION = "1.0.0";
+        public const string VERSION = "1.0.1";
         public const int VERSIONINT = 513;
 
         // ---------------------------------------------------------------------------
