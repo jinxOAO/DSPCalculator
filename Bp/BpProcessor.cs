@@ -984,6 +984,7 @@ namespace DSPCalculator.Bp
             blueprintData.areas[0].width = blueprintData.dragBoxSize_x;
             blueprintData.areas[0].height = blueprintData.dragBoxSize_y;
             blueprintData.buildings = buildings.ToArray();
+            VerticalBeltAlignment.Apply(blueprintData.buildings);
         }
 
         public int GetAssemblerY(bool isFirstAssemblerRow, BpAssemblerBuildingInfo assemblerInfo)
