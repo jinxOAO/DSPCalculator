@@ -84,6 +84,18 @@ namespace DSPCalculator
             Harmony.CreateAndPatchAll(typeof(RecipePickerPatcher));
             Harmony.CreateAndPatchAll(typeof(UIHotkeySettingPatcher));
             Harmony.CreateAndPatchAll(typeof(WindowsManager));
+            if (Config.Bind("config", "SmoothVerticalBelts", true,
+                "校正已建竖直传送带的扭曲外观。仅影响本地显示，重启生效。 Smooth twisted vertical belt visuals locally. Requires a restart.").Value)
+            {
+                try
+                {
+                    Harmony.CreateAndPatchAll(typeof(VerticalBeltRenderer));
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogWarning("Skipping vertical belt rendering fix. " + ex.GetBaseException().Message);
+                }
+            }
             if (TestPatchers.enabled)
             {
                 Harmony.CreateAndPatchAll(typeof(TestPatchers));

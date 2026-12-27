@@ -1098,6 +1098,7 @@ namespace DSPCalculator.Bp
         private bool PostProcess()
         {
             blueprintData.buildings = buildings.ToArray();
+            VerticalBeltAlignment.Apply(blueprintData.buildings);
             return true;
         }
 
@@ -1540,7 +1541,9 @@ namespace DSPCalculator.Bp
                 last = b;
             }
             // step2
-            for (int i = 0; i <= stepCount2; i++)
+            // The first run already includes an exact grid-aligned corner.
+            int startIndex = last.localOffset_x == inflectionX && last.localOffset_y == inflectionY ? 1 : 0;
+            for (int i = startIndex; i <= stepCount2; i++)
             {
                 BlueprintBuilding b = new BlueprintBuilding();
                 b.index = buildings.Count;
