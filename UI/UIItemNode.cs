@@ -1213,7 +1213,7 @@ namespace DSPCalculator.UI
                         return "ttenyx白糖预制蓝图提示".Translate();
                 }
 
-                return "Unknown blueprint prefab";
+                return "calc未知预制蓝图".Translate();
             }
             else
             {

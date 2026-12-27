@@ -78,6 +78,12 @@ namespace DSPCalculator.Bp
             succeeded = GenerateFullBlueprint(genLevel);
         }
 
+        private static void ShowUnexpectedError(int code)
+        {
+            UIMessageBox.Show("蓝图生成失败".Translate(), string.Format("calc蓝图意外错误".Translate(), code),
+                "calc关闭".Translate(), 1, new UIMessageBox.Response(() => { }));
+        }
+
         private bool GenerateFullBlueprint(int genLevel = 0, bool forcePortOnLeft = false, bool orthogonalConnect = true)
         {
             if(!GameMain.history.TechUnlocked(1711) && LDB.techs.Select(1711) != null)
@@ -156,7 +162,7 @@ namespace DSPCalculator.Bp
                 }
                 else
                 {
-                    UIMessageBox.Show("蓝图生成失败".Translate(), "Unexpected Error 503", "calc关闭".Translate(), 1, new UIMessageBox.Response(() => { }));
+                    ShowUnexpectedError(503);
                 }
                 return false;
             }
@@ -211,7 +217,7 @@ namespace DSPCalculator.Bp
                             else
                             {
                                 Utils.logger.LogError($"判断物品{Utils.ItemName(itemId)}单带运力是否足够时发生了错误，节点在solution中不存在。");
-                                UIMessageBox.Show("蓝图生成失败".Translate(), "Unexpected Error 101", "calc关闭".Translate(), 1, new UIMessageBox.Response(() => { }));
+                                ShowUnexpectedError(101);
                                 return false;
                             }
                         }
@@ -483,7 +489,7 @@ namespace DSPCalculator.Bp
                 else
                 {
                     Utils.logger.LogError("在排列蓝图块时出错误，而这种情况不应该发生！");
-                    UIMessageBox.Show("蓝图生成失败".Translate(), "Unexpected Error 301", "calc关闭".Translate(), 1, new UIMessageBox.Response(() => { }));
+                    ShowUnexpectedError(301);
                     return false;
                 }
             }
@@ -681,7 +687,7 @@ namespace DSPCalculator.Bp
                         else
                         {
                             Utils.logger.LogError($"在处理{Utils.ItemName(itemId)}的额外入口时出错，这种情况不应该发生");
-                            UIMessageBox.Show("蓝图生成失败".Translate(), "Unexpected Error 501", "calc关闭".Translate(), 1, new UIMessageBox.Response(() => { }));
+                            ShowUnexpectedError(501);
                             return false;
                         }
                     }
@@ -785,7 +791,7 @@ namespace DSPCalculator.Bp
                             else
                             {
                                 Utils.logger.LogError($"在处理{Utils.ItemName(itemId)}的额外入口时出错，这种情况不应该发生");
-                                UIMessageBox.Show("蓝图生成失败".Translate(), "Unexpected Error 502", "calc关闭".Translate(), 1, new UIMessageBox.Response(() => { }));
+                                ShowUnexpectedError(502);
                                 return false;
                             }
                         }
