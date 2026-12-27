@@ -2853,7 +2853,7 @@ namespace DSPCalculator.UI
                 }
                 else
                 {
-                    UIRealtimeTip.Popup("Unknown Error");
+                    UIRealtimeTip.Popup("calc保存默认配置失败".Translate());
                 }
             }
 

@@ -183,6 +183,8 @@ namespace DSPCalculator
             RegisterTranslation("calc警告", "Warning", "警告", "Warning");
             RegisterTranslation("calc提示", "Note", "提示", "Note");
             RegisterTranslation("蓝图生成失败", "Generation Failed", "生成失败", "Generation Failed");
+            RegisterTranslation("calc蓝图意外错误", "Unexpected Error {0}", "发生意外错误（错误代码 {0}）。", "Erreur inattendue (code {0}).");
+            RegisterTranslation("calc未知预制蓝图", "Unknown blueprint prefab", "无法识别蓝图预设。", "Modèle de plan inconnu.");
             RegisterTranslation("没有任何可以生成蓝图的产线", "There is no production line that can generate blueprints.", "没有任何可以生成蓝图的产线", "There is no production line that can generate blueprints.");
             RegisterTranslation("部分蓝图无法生成说明", "At least one item in the entire production line is unable to generate a blueprint, possibly due to that it is a fractionation recipe, or it uses an Interstellar Assembly.\nTherefore, the required materials for this production line will be output with additional terminal port,\nlikewise, the output of this production line will be treated as additional inputs.\nThat production line itself needs to be completed outside of the blueprint by you yourself.\nThe relevant recipes are: ", "整个产线中有至少一条子产线无法生成蓝图，可能是由于其为分馏配方，或使用了星际组装厂\n因此：该产线的需求材料会被作为额外的蓝图输出\n该产线的产出物会被作为额外的蓝图输入\n而该产线本身需要由用户在蓝图外自行完成\n相关配方为：", "At least one item in the entire production line is unable to generate a blueprint, possibly due to that it is a fractionation recipe, or it uses an Interstellar Assembly.\nTherefore, the required materials for this production line will be output with additional terminal port,\nlikewise, the output of this production line will be treated as additional inputs.\nThat production line itself needs to be completed outside of the blueprint by you yourself.\nThe relevant recipes are: ");
             RegisterTranslation("有蓝图传送带运力不够说明", "Unable to generate blueprint due to at least one item (highlighted) having a capacity requirement that exceeds the capacity of a single conveyor belt at the current level of technology.\n\nSuggestion: Reduce the demand for the final target product,\nor increase the level of stacking technology, belt technology, and pile sorter upgrade technology,\nor change the recipe or upstream recipe of that item, or set it to raw ore (which may not necessarily be effective).", "无法生成蓝图，由于：\n至少有一种物品（高亮显示）的运力需求，超过了当前的科技等级的单条传送带的运力\n\n建议：\n减小最终产物的需求量，或\n提升堆叠科技、传送带科技、集装分拣器科技等级，或\n更改该物品的配方或上游配方、设置原矿（并不一定有效）。", "Unable to generate blueprint due to at least one item (highlighted) having a capacity requirement that exceeds the capacity of a single conveyor belt at the current level of technology.\n\nSuggestion: Reduce the demand for the final target product,\nor increase the level of stacking technology, belt technology, and pile sorter upgrade technology,\nor change the recipe or upstream recipe of that item, or set it to raw ore (which may not necessarily be effective).");
@@ -204,6 +206,7 @@ namespace DSPCalculator
             RegisterTranslation("calc粘贴成功提示", "Data Pasted", "粘贴成功", "Data Pasted");
             RegisterTranslation("calc粘贴失败提示", "Paste failed, please check the contents of the clipboard. All configurations have been reset.", "粘贴失败，请检查剪贴板内容。所有配置已被重置。", "Paste failed, please check the contents of the clipboard. All configurations have been reset.");
             RegisterTranslation("calc设置成功提示", "Succeeded", "设置成功", "Succeeded");
+            RegisterTranslation("calc保存默认配置失败", "Unknown Error", "保存默认设置时发生未知错误。", "Erreur inconnue lors de l’enregistrement des paramètres par défaut.");
 
 
             RegisterTranslation("保存为默认配置标题", "Save as Default", "保存为默认配置", "Save as Default");
@@ -389,6 +392,8 @@ namespace DSPCalculator
             RegisterTranslationByLang(lcid,"calc警告", "Aviso");
             RegisterTranslationByLang(lcid,"calc提示", "Nota");
             RegisterTranslationByLang(lcid,"蓝图生成失败", "Geração Falhou");
+            RegisterTranslationByLang(lcid,"calc蓝图意外错误", "Erro inesperado (código {0}).");
+            RegisterTranslationByLang(lcid,"calc未知预制蓝图", "Modelo de projeto desconhecido.");
             RegisterTranslationByLang(lcid,"没有任何可以生成蓝图的产线", "Nenhuma linha de produção disponível que permita gerar um blueprint.");
             RegisterTranslationByLang(lcid,"部分蓝图无法生成说明", "Não foi possível gerar um blueprint completo porque uma ou mais secções da linha de produção não são compatíveis, possivelmente por conterem uma receita de fracionamento ou por usarem uma Montadora Interestelar.\nComo resultado:\nOs materiais necessários para essa secção serão tratados como saídas adicionais do blueprint.\nOs produtos finais dessa secção serão tratados como entradas adicionais do blueprint.\nEssa parte da linha de produção terá de ser construída manualmente por si, fora do blueprint.\nAs receitas afetadas são:");
             RegisterTranslationByLang(lcid,"有蓝图传送带运力不够说明", "Não foi possível gerar o blueprint, porque a capacidade de transporte necessária para pelo menos um item (destacado) excede a capacidade máxima de uma única esteira ao nível tecnológico atual.\nSugestões:\nReduzir a procura pelo produto final;\nMelhorar as tecnologias de empilhamento, de esteiras e do Separador de Pilha;\nAlterar a receita desse item (ou das suas receitas a montante), ou defini-lo como matéria-prima (embora esta ação possa não ser eficaz).");
@@ -410,6 +415,7 @@ namespace DSPCalculator
             RegisterTranslationByLang(lcid,"calc粘贴成功提示", "Dados Colados");
             RegisterTranslationByLang(lcid,"calc粘贴失败提示", "Falha ao colar. Por favor, verifique o conteúdo da área de transferência. Todas as configurações foram redefinidas.");
             RegisterTranslationByLang(lcid,"calc设置成功提示", "Sucesso");
+            RegisterTranslationByLang(lcid,"calc保存默认配置失败", "Erro desconhecido ao salvar as configurações padrão.");
 
 
             RegisterTranslationByLang(lcid,"保存为默认配置标题", "Salvar como Padrão");
@@ -587,6 +593,8 @@ namespace DSPCalculator
             RegisterTranslationByLang(lcid, "calc警告", "Warnung");
             RegisterTranslationByLang(lcid, "calc提示", "Hinweis");
             RegisterTranslationByLang(lcid, "蓝图生成失败", "Erzeugung fehlgeschlagen");
+            RegisterTranslationByLang(lcid, "calc蓝图意外错误", "Unerwarteter Fehler (Fehlercode {0}).");
+            RegisterTranslationByLang(lcid, "calc未知预制蓝图", "Unbekannte Bauplanvorlage.");
             RegisterTranslationByLang(lcid, "没有任何可以生成蓝图的产线", "Es gibt keine Produktionslinie, für die ein Bauplan erzeugt werden kann.");
             RegisterTranslationByLang(lcid, "部分蓝图无法生成说明", "Für mindestens einen Teil der Produktionslinie kann kein Bauplan erzeugt werden – vermutlich, weil es ein Fraktionierungsrezept ist oder eine Interstellare Montageanlage verwendet wird.\nDaher werden die benötigten Materialien dieses Teils als zusätzliche Ausgänge aus dem Bauplan herausgeführt,\nund seine Produkte werden als zusätzliche Eingänge behandelt.\nDiesen Teil der Produktionslinie musst du außerhalb des Bauplans selbst bauen.\nBetroffene Rezepte: ");
             RegisterTranslationByLang(lcid, "有蓝图传送带运力不够说明", "Der Bauplan kann nicht erzeugt werden, da mindestens ein Gegenstand (hervorgehoben) mehr Transportkapazität benötigt, als ein einzelnes Fließband auf deinem aktuellen Technologiestand leisten kann.\n\nVorschläge: Verringere den Bedarf des Endprodukts,\noder erforsche höhere Stufen von Frachtstapelung, Fließband und Stapel-Sorter,\noder ändere das Rezept dieses Gegenstands bzw. ein vorgelagertes Rezept oder lege ihn als Rohstoff fest (hilft nicht immer).");
@@ -608,6 +616,7 @@ namespace DSPCalculator
             RegisterTranslationByLang(lcid, "calc粘贴成功提示", "Daten eingefügt");
             RegisterTranslationByLang(lcid, "calc粘贴失败提示", "Einfügen fehlgeschlagen. Bitte prüfe den Inhalt der Zwischenablage. Alle Einstellungen wurden zurückgesetzt.");
             RegisterTranslationByLang(lcid, "calc设置成功提示", "Erfolgreich");
+            RegisterTranslationByLang(lcid, "calc保存默认配置失败", "Unbekannter Fehler beim Speichern der Standardeinstellungen.");
 
             RegisterTranslationByLang(lcid, "保存为默认配置标题", "Als Standard speichern");
             RegisterTranslationByLang(lcid, "保存为默认配置说明", "Speichert alle Einstellungen und Zielprodukte des aktuellen Fensters als Standard. Alle künftig geöffneten Fenster (auch nach einem Neustart des Spiels) laden dann automatisch diese Einstellungen und Ziele.\nMit gedrückter Strg-Taste klicken, um die gespeicherten Einstellungen zu löschen. Neue Fenster sind dann wieder leer.");
